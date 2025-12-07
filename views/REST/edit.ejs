@@ -1,0 +1,93 @@
+<%layout("./include/boilerplate") -%>
+
+<body>
+  <div class="row">
+    <div class="col-8 offset-2">
+      <br />
+      <h3>Edit Your Place</h3>
+      <br />
+      <form
+        action="/listing/<%=editThing[0].id %>?_method=PUT"
+        class="needs-validation"
+        novalidate
+        method="POST"
+      >
+        <div class="mb-3">
+          <label class="form-label" for="title">Edit Title :</label>
+          <input
+            type="text"
+            value="<%= editThing[0].title %>"
+            name="listing[title]"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Enter Valid Title</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="description">Edit Description :</label>
+          <textarea
+            type="text"
+            name="listing[description]"
+            class="form-control"
+            required
+          >
+<%= editThing[0].description %></textarea
+          >
+          <div class="invalid-feedback">Enter Valid Description</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="image">Edit Image :</label>
+          <input
+            type="text"
+            value="<%= editThing[0].image_url %>"
+            class="form-control"
+            name="listing[image_url]"
+            required
+          />
+          <div class="invalid-feedback">Enter Valid Image Link</div>
+        </div>
+
+        <div class="row">
+          <div class="mb-3 col-md-4">
+            <label class="form-label" for="price">Edit Price :</label>
+            <input
+              type="number"
+              value="<%= editThing[0].price %>"
+              class="form-control"
+              name="listing[price]"
+              required
+            />
+            <div class="invalid-feedback">Enter Valid Price</div>
+          </div>
+
+          <div class="mb-3 col-md-8">
+            <label class="form-label" for="location">Edit Location :</label>
+            <input
+              type="text"
+              value="<%= editThing[0].location %>"
+              name="listing[location]"
+              class="form-control"
+              required
+            />
+            <div class="invalid-feedback">Enter Valid Location</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="country">Edit Country :</label>
+          <input
+            type="text"
+            value="<%= editThing[0].country %>"
+            name="listing[country]"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Enter Valid Country</div>
+        </div>
+        <button class="mb-3 add-btn">Update</button>
+      </form>
+    </div>
+  </div>
+</body>

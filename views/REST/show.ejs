@@ -1,0 +1,35 @@
+<%layout("./include/boilerplate") -%>
+
+<body>
+  <br>
+  <h1>All Listing</h1>
+  <!-- <form action="/listing/new" method="get">
+    <button>Add your Place</button>
+  </form> -->
+  <div class="row row-cols-lg-4 row-cols-md-2 row-cols-sm-1">
+    <%for(let list of result){%>
+    <a href="/listing/<%= list.id %>" class="tap-link">
+      <div class="card" style="width: 18rem">
+        <img
+          src="<%=list.image_url%>"
+          class="card-img-top"
+          alt=""
+          style="height: 12rem"
+        />
+         <div class="card-img-overlay"></div>
+        <div class="card-body">
+          <b><p class="card-text"><%=list.title%></p></b>
+          <p class="card-price">
+            &#2547; <%= list.price.toLocaleString("en-IN") %> / night
+          </p>
+        </div>
+      </div>
+    </a>
+    <%}%>
+  </div>
+  <!-- <ul>
+    <%for(let list of result){%>
+    <a href="/listing/<%= list._id %>"><li><%=list.title%></li></a>
+    <%}%>
+  </ul> -->
+</body>

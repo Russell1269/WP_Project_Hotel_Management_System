@@ -1,0 +1,37 @@
+<%layout("./include/boilerplate") -%>
+
+<body>
+  <div class="row">
+    <div class="col-8 offset-2">
+      <h3>Details</h3>
+    </div>
+    <div class="card col-6 offset-2 show-card" style="width: 38rem">
+      <img
+        src="<%= result[0].image_url %>"
+        alt="listingImage"
+        class="card-img-top"
+        style="height: 19rem"
+      />
+      <div class="card-body">
+        <p class="card-text">
+          <b><%= result[0].title %></b><br />
+          <%= result[0].description %><br />
+          &#2547; <%= result[0].price.toLocaleString("en-IN") %> / night<br />
+          <%= result[0].location %><br />
+          <%= result[0].country %><br />
+        </p>
+      </div>
+    </div>
+    <div class="btns col-6 offset-2 text-center">
+      <form action="/listing/<%= result[0].id %>/edit" method="get">
+        <button class="btn btn-dark add-btn">Update</button>
+      </form>
+      <form
+        action="/listing/<%= result[0].id %>?_method=DELETE"
+        method="POST"
+      >
+        <button class="btn btn-dark ms-3">Delete</button>
+      </form>
+    </div>
+  </div>
+</body>
